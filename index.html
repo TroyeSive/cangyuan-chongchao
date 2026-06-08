@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>苍渊虫巢 - 期末提交页</title>
+  <style>
+    :root {
+      --bg: #06070d;
+      --panel: rgba(7, 11, 18, 0.78);
+      --line: rgba(94, 228, 255, 0.22);
+      --text: #ecf6ff;
+      --muted: #aec0d4;
+      --accent: #52e8ff;
+      --accent2: #c9f1ff;
+      --warn: #ff8ea3;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at top, rgba(48, 89, 148, 0.28), transparent 35%), var(--bg);
+      color: var(--text);
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    }
+    body {
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 12, 22, 0.6), rgba(6, 7, 13, 0.86)),
+                  url("./menu_background.png") center/cover no-repeat;
+      opacity: 0.28;
+      filter: saturate(0.82) contrast(1.1);
+      pointer-events: none;
+      z-index: -2;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 24%, rgba(82,232,255,0.12), transparent 12%),
+        radial-gradient(circle at 78% 18%, rgba(255,255,255,0.08), transparent 10%),
+        radial-gradient(circle at 70% 72%, rgba(82,232,255,0.08), transparent 14%);
+      pointer-events: none;
+      z-index: -1;
+    }
+    .wrap {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 32px 0 48px;
+    }
+    .hero {
+      min-height: 52vh;
+      display: grid;
+      align-items: end;
+      padding: 42px 32px 28px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(9,13,20,0.4), rgba(9,13,20,0.84));
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.03) inset;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: auto -8% -18% -8%;
+      height: 55%;
+      background: linear-gradient(180deg, transparent, rgba(82,232,255,0.08), transparent);
+      transform: skewY(-8deg);
+      pointer-events: none;
+    }
+    .eyebrow {
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      font-size: 12px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(34px, 6vw, 64px);
+      line-height: 1.02;
+      text-shadow: 0 0 28px rgba(82,232,255,0.18);
+    }
+    .subtitle {
+      margin: 14px 0 0;
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      backdrop-filter: blur(6px);
+      padding: 20px;
+    }
+    .panel h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+    }
+    .list {
+      display: grid;
+      gap: 10px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .list b { color: var(--text); }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 150px;
+      padding: 12px 16px;
+      border: 1px solid rgba(82,232,255,0.35);
+      background: linear-gradient(180deg, rgba(23,41,58,0.95), rgba(10,17,28,0.95));
+      color: var(--text);
+      text-decoration: none;
+      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(82,232,255,0.75);
+      box-shadow: 0 0 0 1px rgba(82,232,255,0.08), 0 10px 28px rgba(0,0,0,0.28);
+    }
+    .btn.primary {
+      background: linear-gradient(180deg, rgba(28, 84, 108, 0.98), rgba(14, 33, 52, 0.98));
+    }
+    .preview {
+      display: grid;
+      gap: 14px;
+    }
+    figure {
+      margin: 0;
+      border: 1px solid rgba(82,232,255,0.2);
+      background: rgba(0,0,0,0.22);
+      overflow: hidden;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer {
+      margin-top: 18px;
+      color: rgba(233, 244, 255, 0.64);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .notice {
+      color: var(--warn);
+      font-size: 13px;
+      line-height: 1.7;
+      margin-top: 14px;
+    }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding: 30px 18px 22px; min-height: auto; }
+      .wrap { width: min(100vw - 20px, 1180px); }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Unity 2D 期末作品提交页</div>
+        <h1>苍渊虫巢</h1>
+        <p class="subtitle">
+          这是一款原创剪影风横版动作闯关游戏，做了玩家移动、二段跳、挥剑攻击、敌人 AI、Boss 战、传送门、存档、UI 与完整关卡流程。
+          下面可以直接查看项目说明、背景预览，并下载 Unity 源工程。
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="./project.zip">下载 Unity 源工程</a>
+          <a class="btn" href="./README.md">查看 README</a>
+          <a class="btn" href="./COURSE_REPORT.md">查看课程报告</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>项目亮点</h2>
+        <div class="list">
+          <div><b>玩家系统：</b>左右移动、二段跳、挥剑、受击无敌、死亡重启。</div>
+          <div><b>敌人系统：</b>巡逻、追击、远程/近战攻击、Boss 阶段变化。</div>
+          <div><b>关卡内容：</b>三关递进、陷阱、传送门、电梯、复杂平台与背景分层。</div>
+          <div><b>展示效果：</b>血条、关卡标题、暂停菜单、胜利 / 失败界面与音效设置。</div>
+        </div>
+        <div class="notice">
+          提示：由于当前环境无法直接导出 Unity WebGL，这里提供的是可在线访问的提交页和源工程下载入口。
+        </div>
+        <div class="footer">
+          制作人：袁振喆<br />
+          致敬对象：空洞骑士
+        </div>
+      </article>
+
+      <aside class="preview">
+        <figure>
+          <img src="./menu_background.png" alt="菜单背景预览" />
+          <figcaption>菜单背景预览</figcaption>
+        </figure>
+        <figure>
+          <img src="./level_background.png" alt="关卡背景预览" />
+          <figcaption>关卡背景预览</figcaption>
+        </figure>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>
